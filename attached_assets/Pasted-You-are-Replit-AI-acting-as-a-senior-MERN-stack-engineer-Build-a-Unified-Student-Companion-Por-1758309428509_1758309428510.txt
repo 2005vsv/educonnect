@@ -1,0 +1,78 @@
+You are Replit AI acting as a senior MERN stack engineer.  
+Build a **Unified Student Companion Portal** using a MERN monorepo.  
+
+🗂 Project Setup:
+- Create root folder: student-portal
+- Inside, create 3 workspaces:
+  1. backend → Node.js + Express + MongoDB (Mongoose) + TypeScript
+  2. frontend-web → React (Vite + TypeScript + TailwindCSS + Framer Motion)
+  3. mobile → React Native (Expo + TypeScript)
+
+⚙️ Backend (Express + MongoDB):
+- Structure: routes, controllers, models, middleware, utils
+- JWT auth + role-based access (Student, Admin)
+- Use Mongoose for DB
+- Add validation with Joi
+- Add Winston logger
+- Expose Swagger docs at `/api-docs`
+- APIs:
+  1. Auth → register, login, refresh
+  2. Fees → view dues, pay fees (mock)
+  3. Hostel → view allocation, request change
+  4. Library → CRUD books, borrow/return, QR code for each book
+  5. Exams → timetable, results
+  6. Placements → job postings, apply, upload & parse resume
+  7. Certificates → issue & verify with blockchain hash (SHA256 + QR)
+  8. Gamification → points, badges, leaderboard
+  9. Analytics → risk score (Low/Medium/High, rule-based for now)
+- Seed DB with:
+  - 1 admin, 1 student
+  - 3 books
+  - 1 exam
+  - 1 job posting
+
+🌐 Frontend (React + Vite + TailwindCSS):
+- Pages:
+  - Login/Register
+  - Dashboard (cards: Fees, Hostel, Library, Exams, Placements, Gamification)
+  - Profile
+  - Admin Panel
+- Components:
+  - Navbar with dark mode toggle
+  - Cards with icons & animations
+  - Leaderboard UI
+- Integrate APIs from backend
+- Responsive grid layout
+
+📱 Mobile (React Native Expo):
+- Screens:
+  - Login
+  - Dashboard (same modules as web)
+  - QR Scanner for library books (Expo BarcodeScanner)
+  - Push notifications (Expo Notifications)
+- Fetch data from backend APIs
+
+🤖 Chatbot Integration:
+- Add backend webhook routes for WhatsApp (Twilio) and Telegram (Bot API)
+- Handle intents: “my fees”, “exam schedule”, “hostel details”
+
+📊 Predictive Analytics:
+- Endpoint `/api/analytics/score`
+- Input: GPA, attendance, unpaid fees
+- Output: Low / Medium / High dropout risk (dummy logic)
+
+🔐 Blockchain Credentials:
+- Endpoint `/api/certificates/issue`
+- Hash certificate data with SHA256
+- Store mock hash in DB
+- Generate QR code link `/verify/:id`
+
+📦 Deliverables:
+- Full monorepo with backend, frontend-web, mobile
+- Each workspace has its own package.json, tsconfig, eslint
+- Dummy data seeded in backend
+- Root README.md with setup instructions
+- Commented, production-ready code
+
+✅ Task:
+Generate the **complete monorepo scaffold** with all workspaces, dependencies, APIs, frontend pages, mobile screens, seed data, and docs in one go.
